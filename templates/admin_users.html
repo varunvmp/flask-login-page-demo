@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Admin - Users{% endblock %}
+{% block content %}
+<h2>Admin: All Users</h2>
+<table class="table">
+  <thead><tr><th>ID</th><th>Username</th><th>Email</th><th>Is Admin</th></tr></thead>
+  <tbody>
+    {% for u in users %}
+      <tr>
+        <td>{{ u.id }}</td>
+        <td>{{ u.username }}</td>
+        <td>{{ u.email }}</td>
+        <td>{{ 'Yes' if u.is_admin else 'No' }}</td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
+
